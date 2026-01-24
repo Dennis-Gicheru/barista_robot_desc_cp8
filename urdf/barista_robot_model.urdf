@@ -139,6 +139,67 @@
     <origin xyz="0 0 0.3425" rpy="0 0 0"/>
   </joint>
 
+  <link name="standoff_front_left">
+    <visual>
+      <geometry><cylinder radius="0.010" length="0.220"/></geometry>
+      <material name="white"><color rgba="1 1 1 1"/></material>
+    </visual>
+    <collision>
+      <geometry><cylinder radius="0.010" length="0.220"/></geometry>
+    </collision>
+  </link>
+
+  <joint name="standoff_front_left_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="standoff_front_left"/>
+    <origin xyz="0.12 0.12 0.1875" rpy="0 0 0"/>
+  </joint>
+
+  <link name="standoff_front_right">
+    <visual>
+      <geometry><cylinder radius="0.010" length="0.220"/></geometry>
+      <material name="white"/></visual>
+    <collision>
+      <geometry><cylinder radius="0.010" length="0.220"/></geometry>
+    </collision>
+  </link>
+
+  <joint name="standoff_front_right_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="standoff_front_right"/>
+    <origin xyz="0.12 -0.12 0.1875" rpy="0 0 0"/>
+  </joint>
+
+  <link name="standoff_back_left">
+    <visual>
+      <geometry><cylinder radius="0.010" length="0.220"/></geometry>
+      <material name="white"/></visual>
+    <collision>
+      <geometry><cylinder radius="0.010" length="0.220"/></geometry>
+    </collision>
+  </link>
+
+  <joint name="standoff_back_left_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="standoff_back_left"/>
+    <origin xyz="-0.12 0.12 0.1875" rpy="0 0 0"/>
+  </joint>
+
+  <link name="standoff_back_right">
+    <visual>
+      <geometry><cylinder radius="0.010" length="0.220"/></geometry>
+      <material name="white"/></visual>
+    <collision>
+      <geometry><cylinder radius="0.010" length="0.220"/></geometry>
+    </collision>
+  </link>
+
+  <joint name="standoff_back_right_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="standoff_back_right"/>
+    <origin xyz="-0.12 -0.12 0.1875" rpy="0 0 0"/>
+  </joint>
+
   <link name="laser_scan_link">
     <visual>
       <geometry>
