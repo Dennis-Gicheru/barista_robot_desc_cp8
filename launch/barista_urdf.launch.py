@@ -1,29 +1,36 @@
 import os
 from launch import LaunchDescription
-from launch.actions import DeclareLaunchArgument, ExecuteProcess, IncludeLaunchDescription
-from launch.substitutions import LaunchConfiguration, Command
+from launch.actions import IncludeLaunchDescription
 from launch.launch_description_sources import PythonLaunchDescriptionSource
+from launch.substitutions import Command
 from launch_ros.actions import Node
 from ament_index_python.packages import get_package_share_directory
 
 def generate_launch_description():
-    # 1. Paths and Variables
     package_name = 'barista_robot_description'
-    urdf_file = 'barista_robot_model.urdf'
     pkg_share = get_package_share_directory(package_name)
-    urdf_path = os.path.join(pkg_share, 'urdf', urdf_file)
+    
+    # 1. Path to Gazebo launch file from gazebo_ros package
+    gazebo_ros_pkg = get_package_share_directory('gazebo_ros')
+    
+    # 2. Path to your URDF
+    urdf_path = os.path.join(pkg_share, 'urdf', 'barista_robot_model.urdf')
 
-    # 2. Robot State Publisher Node
-   
+    # 3. Include the Gazebo launch (Starts the Gazebo Server and Client)
+    gazebo = IncludeLaunchDescription(
+        PythonLaunchDescriptionSource(
+            os.path.join(gazebo_ros_pkg, 'launch', 'gazebo.launch.py')
+        )
+    )
+
+    # 4. Robot State Publisher
     robot_state_publisher_node = Node(
         package='robot_state_publisher',
         executable='robot_state_publisher',
-        name='robot_state_publisher',
-        output='screen',
         parameters=[{'robot_description': Command(['xacro ', urdf_path])}]
     )
 
-    # 3. Spawn Entity Node
+    # 5. Spawn Entity
     spawn_entity_node = Node(
         package='gazebo_ros',
         executable='spawn_entity.py',
@@ -32,6 +39,7 @@ def generate_launch_description():
     )
 
     return LaunchDescription([
+        gazebo,
         robot_state_publisher_node,
         spawn_entity_node
     ])
