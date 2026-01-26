@@ -6,13 +6,12 @@
   <material name="white"><color rgba="1 1 1 1"/></material>
 
   <link name="base_footprint"/>
-  
   <joint name="base_joint" type="fixed">
     <parent link="base_footprint"/>
     <child link="base_link"/>
     <origin xyz="0 0 0.0352" rpy="0 0 0"/>
   </joint>
-  
+
   <link name="base_link">
     <inertial>
       <mass value="10.0"/>
@@ -94,13 +93,12 @@
   <link name="laser_scan_link">
     <inertial><mass value="0.1"/><inertia ixx="0.0001" ixy="0" ixz="0" iyy="0.0001" iyz="0" izz="0.0001"/></inertial>
     <visual>
-      <geometry><mesh filename="package://barista_robot_description/meshes/hokuyo.dae"/></geometry>
+      <geometry>
+        <mesh filename="package://barista_robot_description/meshes/hokuyo.dae"/>
+      </geometry>
     </visual>
   </link>
-  <joint name="laser_scan_joint" type="fixed">
-    <parent link="top_plate"/><child link="laser_scan_link"/>
-    <origin xyz="0 0 0.075" rpy="0 0 0"/>
-  </joint>
+  <joint name="laser_scan_joint" type="fixed"><parent link="top_plate"/><child link="laser_scan_link"/><origin xyz="0 0 0.075" rpy="0 0 0"/></joint>
 
   <gazebo reference="base_link"><material>Gazebo/Blue</material></gazebo>
   <gazebo reference="top_plate"><material>Gazebo/Blue</material></gazebo>
@@ -114,9 +112,9 @@
   <gazebo reference="standoff_back_right"><material>Gazebo/White</material></gazebo>
 
   <gazebo>
-    <plugin name="diff_drive_plugin" filename="libgazebo_ros_diff_drive.so">
+    <plugin name="diff_drive_plugin_robot_namespace_id" filename="libgazebo_ros_diff_drive.so">
       <ros>
-        <namespace></namespace>
+        <namespace>robot_namespace_id</namespace>
         <remapping>cmd_vel:=cmd_vel</remapping>
         <remapping>odom:=odom</remapping>
       </ros>
@@ -136,20 +134,10 @@
     <sensor name="lidar" type="ray">
       <visualize>true</visualize>
       <update_rate>5</update_rate>
-      <ray>
-        <scan>
-          <horizontal>
-            <samples>360</samples>
-            <resolution>1</resolution>
-            <min_angle>0</min_angle>
-            <max_angle>6.28</max_angle>
-          </horizontal>
-        </scan>
-        <range><min>0.12</min><max>10.0</max></range>
-      </ray>
-      <plugin name="laser_scan_plugin" filename="libgazebo_ros_ray_sensor.so">
+      <ray><scan><horizontal><samples>360</samples><resolution>1</resolution><min_angle>0</min_angle><max_angle>6.28</max_angle></horizontal></scan><range><min>0.12</min><max>10.0</max></range></ray>
+      <plugin name="laser_scan_plugin_robot_namespace_id" filename="libgazebo_ros_ray_sensor.so">
         <ros>
-          <namespace></namespace>
+          <namespace>robot_namespace_id</namespace>
           <remapping>~/out:=scan</remapping>
         </ros>
         <output_type>sensor_msgs/LaserScan</output_type>
