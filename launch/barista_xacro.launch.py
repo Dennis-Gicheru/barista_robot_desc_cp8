@@ -10,8 +10,10 @@ def generate_launch_description():
     pkg_share = get_package_share_directory('barista_robot_description')
     gazebo_ros_pkg = get_package_share_directory('gazebo_ros')
 
+    rviz_config_dir = os.path.join(pkg_share, 'rviz', 'config.rviz')
     # 1. Process the Xacro file
     xacro_file = os.path.join(pkg_share, 'xacro', 'barista_robot_model.urdf.xacro')
+
     # 'include_laser:=true' to the xacro processor
     doc = xacro.process_file(xacro_file, mappings={'include_laser': 'true'})
     robot_desc = doc.toxml()
@@ -42,7 +44,8 @@ def generate_launch_description():
         package='rviz2',
         executable='rviz2',
         name='rviz2',
-        output='screen'
+        output='screen',
+        arguments=['-d', rviz_config_dir]
     )
 
     return LaunchDescription([
