@@ -10,6 +10,7 @@ def generate_launch_description():
     urdf_file = os.path.join(pkg_share, 'urdf', 'barista_robot_model.urdf')
     gazebo_ros_pkg = get_package_share_directory('gazebo_ros')
 
+    rviz_config_dir = os.path.join(pkg_share, 'rviz', 'config.rviz')
     # Read the URDF file as plain text
     with open(urdf_file, 'r') as infp:
         urdf_content = infp.read()
@@ -76,8 +77,17 @@ def generate_launch_description():
         spawn_nodes.append(rsp_node)
         spawn_nodes.append(spawn_node)
 
+    rviz_node = Node(
+        package='rviz2',
+        executable='rviz2',
+        name='rviz2',
+        output='screen',
+        arguments=['-d', rviz_config_dir]
+    )
+
     return LaunchDescription([
         SetEnvironmentVariable(name='GAZEBO_MODEL_PATH', value=[os.path.join(pkg_share, '..')]),
         gazebo,
+        rviz_node,
         *spawn_nodes
     ])
