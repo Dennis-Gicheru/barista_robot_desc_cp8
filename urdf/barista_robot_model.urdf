@@ -98,7 +98,11 @@
       </geometry>
     </visual>
   </link>
+<<<<<<< HEAD
   <joint name="laser_scan_joint" type="fixed"><parent link="base_link"/><child link="laser_scan_link"/><origin xyz="0.11 0 0.075" rpy="0 0 0"/></joint>
+=======
+  <joint name="laser_scan_joint" type="fixed"><parent link="top_plate"/><child link="laser_scan_link"/><origin xyz="0.11 0 0.075" rpy="0 0 0"/></joint>
+>>>>>>> xacrofy
 
   <gazebo reference="base_link"><material>Gazebo/Blue</material></gazebo>
   <gazebo reference="top_plate"><material>Gazebo/Blue</material></gazebo>

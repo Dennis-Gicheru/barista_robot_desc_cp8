@@ -17,6 +17,7 @@ install(DIRECTORY
   launch
   urdf
   meshes
+  xacro
   rviz
   DESTINATION share/${PROJECT_NAME}/
 )
