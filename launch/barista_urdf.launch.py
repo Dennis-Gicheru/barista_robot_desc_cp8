@@ -27,8 +27,6 @@ def generate_launch_description():
     rsp_node = Node(
         package='robot_state_publisher',
         executable='robot_state_publisher',
-        name='robot_state_publisher',
-        namespace=robot_name,
         output='screen',
         parameters=[{
             'robot_description': open(urdf_path).read(),

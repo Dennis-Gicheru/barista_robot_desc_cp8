@@ -117,9 +117,9 @@
         <namespace>morty</namespace>
       </ros>
 
-      <left_joint>morty/wheel_left_joint</left_joint>
-      <right_joint>morty/wheel_right_joint</right_joint>
-      
+      <left_joint>wheel_left_joint</left_joint>
+      <right_joint>wheel_right_joint</right_joint>
+
       <wheel_separation>0.356</wheel_separation>
       <wheel_diameter>0.0704</wheel_diameter>
 
@@ -143,6 +143,7 @@
       <plugin name="laser_scan_plugin_morty" filename="libgazebo_ros_ray_sensor.so">
         <ros>
           <namespace>morty</namespace>
+          <remapping>~/out:=scan</remapping>
         </ros>
         <output_type>sensor_msgs/LaserScan</output_type>
         <frame_name>morty/laser_scan_link</frame_name>

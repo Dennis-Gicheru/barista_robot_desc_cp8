@@ -4,6 +4,7 @@ Panels:
     Name: Displays
     Property Tree Widget:
       Expanded:
+        - /Global Options1
         - /Status1
         - /RobotModel1
         - /TF1
@@ -92,7 +93,7 @@ Visualization Manager:
         Durability Policy: Volatile
         History Policy: Keep Last
         Reliability Policy: Reliable
-        Value: /morty/robot_description
+        Value: /robot_description
       Enabled: true
       Links:
         All Links Enabled: true
@@ -206,31 +207,32 @@ Visualization Manager:
       Show Axes: true
       Show Names: false
       Tree:
+        morty/base_footprint:
+          morty/base_link:
+            morty/back_caster:
+              {}
+            morty/front_caster:
+              {}
+            morty/laser_scan_link:
+              {}
+            morty/standoff_back_left:
+              {}
+            morty/standoff_back_right:
+              {}
+            morty/standoff_front_left:
+              {}
+            morty/standoff_front_right:
+              {}
+            morty/top_plate:
+              {}
         morty/odom:
-          morty/base_footprint:
-            morty/base_link:
-              morty/back_caster:
-                {}
-              morty/front_caster:
-                {}
-              morty/laser_scan_link:
-                {}
-              morty/standoff_back_left:
-                {}
-              morty/standoff_back_right:
-                {}
-              morty/standoff_front_left:
-                {}
-              morty/standoff_front_right:
-                {}
-              morty/top_plate:
-                {}
+          {}
       Update Interval: 0
       Value: true
   Enabled: true
   Global Options:
     Background Color: 48; 48; 48
-    Fixed Frame: morty/base_link
+    Fixed Frame: morty/odom
     Frame Rate: 30
   Name: root
   Tools:
