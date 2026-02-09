@@ -1,12 +1,11 @@
 <?xml version="1.0"?>
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
-
-  <xacro:macro name="caster_wheel" params="location x_pos">
+  <xacro:macro name="caster_wheel" params="robot_name location x_pos">
     
     <xacro:property name="caster_radius" value="0.0352"/>
     <xacro:property name="caster_mass" value="0.1"/>
 
-    <link name="${location}_caster">
+    <link name="${robot_name}/${location}_caster">
       <visual>
         <geometry><sphere radius="${caster_radius}"/></geometry>
         <material name="black"/>
@@ -20,13 +19,13 @@
       </inertial>
     </link>
 
-    <joint name="${location}_caster_joint" type="fixed">
-      <parent link="base_link"/>
-      <child link="${location}_caster"/>
+    <joint name="${robot_name}/${location}_caster_joint" type="fixed">
+      <parent link="${robot_name}/base_link"/>
+      <child link="${robot_name}/${location}_caster"/>
       <origin xyz="${x_pos} 0 -0.0775" rpy="0 0 0"/>
     </joint>
 
-    <gazebo reference="${location}_caster">
+    <gazebo reference="${robot_name}/${location}_caster">
       <material>Gazebo/Black</material>
       <mu1>0.01</mu1>
       <mu2>0.01</mu2>

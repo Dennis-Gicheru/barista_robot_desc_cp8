@@ -1,19 +1,14 @@
 <?xml version="1.0"?>
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
-
-  <xacro:macro name="standoff_rod" params="rod_name x_pos y_pos radius:=0.010 length:=0.220">
+  <xacro:macro name="standoff_rod" params="robot_name rod_name x_pos y_pos radius:=0.010 length:=0.220">
     
-    <link name="${rod_name}">
+    <link name="${robot_name}/${rod_name}">
       <visual>
-        <geometry>
-          <cylinder radius="${radius}" length="${length}"/>
-        </geometry>
+        <geometry><cylinder radius="${radius}" length="${length}"/></geometry>
         <material name="white"/>
       </visual>
       <collision>
-        <geometry>
-          <cylinder radius="${radius}" length="${length}"/>
-        </geometry>
+        <geometry><cylinder radius="${radius}" length="${length}"/></geometry>
       </collision>
       <inertial>
         <mass value="0.05"/>
@@ -21,13 +16,13 @@
       </inertial>
     </link>
 
-    <joint name="${rod_name}_joint" type="fixed">
-      <parent link="base_link"/>
-      <child link="${rod_name}"/>
+    <joint name="${robot_name}/${rod_name}_joint" type="fixed">
+      <parent link="${robot_name}/base_link"/>
+      <child link="${robot_name}/${rod_name}"/>
       <origin xyz="${x_pos} ${y_pos} 0.1875" rpy="0 0 0"/>
     </joint>
 
-    <gazebo reference="${rod_name}">
+    <gazebo reference="${robot_name}/${rod_name}">
       <material>Gazebo/White</material>
     </gazebo>
 
