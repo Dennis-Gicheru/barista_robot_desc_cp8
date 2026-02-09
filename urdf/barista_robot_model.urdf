@@ -112,21 +112,23 @@
   <gazebo reference="standoff_back_right"><material>Gazebo/White</material></gazebo>
 
   <gazebo>
-    <plugin name="diff_drive_plugin_robot_namespace_id" filename="libgazebo_ros_diff_drive.so">
+    <plugin name="diff_drive_plugin_morty" filename="libgazebo_ros_diff_drive.so">
       <ros>
-        <namespace>robot_namespace_id</namespace>
-        <remapping>cmd_vel:=cmd_vel</remapping>
-        <remapping>odom:=odom</remapping>
+        <namespace>morty</namespace>
       </ros>
-      <left_joint>wheel_left_joint</left_joint>
-      <right_joint>wheel_right_joint</right_joint>
+
+      <left_joint>morty/wheel_left_joint</left_joint>
+      <right_joint>morty/wheel_right_joint</right_joint>
+      
       <wheel_separation>0.356</wheel_separation>
       <wheel_diameter>0.0704</wheel_diameter>
+
       <publish_odom>true</publish_odom>
       <publish_odom_tf>true</publish_odom_tf>
       <publish_wheel_tf>true</publish_wheel_tf>
-      <odometry_frame>odom</odometry_frame>
-      <robot_base_frame>base_footprint</robot_base_frame>
+
+      <odometry_frame>morty/odom</odometry_frame>
+      <robot_base_frame>morty/base_footprint</robot_base_frame>
     </plugin>
   </gazebo>
 
@@ -134,14 +136,16 @@
     <sensor name="lidar" type="ray">
       <visualize>true</visualize>
       <update_rate>5</update_rate>
-      <ray><scan><horizontal><samples>360</samples><resolution>1</resolution><min_angle>0</min_angle><max_angle>6.28</max_angle></horizontal></scan><range><min>0.12</min><max>10.0</max></range></ray>
-      <plugin name="laser_scan_plugin_robot_namespace_id" filename="libgazebo_ros_ray_sensor.so">
+      <ray><scan><horizontal>
+      <samples>360</samples>
+      <resolution>1</resolution>
+      <min_angle>0</min_angle><max_angle>6.28</max_angle></horizontal></scan><range><min>0.12</min><max>10.0</max></range></ray>
+      <plugin name="laser_scan_plugin_morty" filename="libgazebo_ros_ray_sensor.so">
         <ros>
-          <namespace>robot_namespace_id</namespace>
-          <remapping>~/out:=scan</remapping>
+          <namespace>morty</namespace>
         </ros>
         <output_type>sensor_msgs/LaserScan</output_type>
-        <frame_name>laser_scan_link</frame_name>
+        <frame_name>morty/laser_scan_link</frame_name>
       </plugin>
     </sensor>
   </gazebo>

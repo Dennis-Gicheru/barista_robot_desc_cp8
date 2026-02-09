@@ -4,11 +4,10 @@ Panels:
     Name: Displays
     Property Tree Widget:
       Expanded:
-        - /Global Options1
         - /Status1
         - /RobotModel1
-        - /RobotModel2
-      Splitter Ratio: 0.5
+        - /TF1
+      Splitter Ratio: 0.6205882430076599
     Tree Height: 548
   - Class: rviz_common/Selection
     Name: Selection
@@ -101,61 +100,61 @@ Visualization Manager:
         Expand Link Details: false
         Expand Tree: false
         Link Tree Style: Links in Alphabetic Order
-        morty/back_caster:
+        back_caster:
           Alpha: 1
           Show Axes: false
           Show Trail: false
           Value: true
-        morty/base_footprint:
+        base_footprint:
           Alpha: 1
           Show Axes: false
           Show Trail: false
-        morty/base_link:
-          Alpha: 1
-          Show Axes: false
-          Show Trail: false
-          Value: true
-        morty/front_caster:
+        base_link:
           Alpha: 1
           Show Axes: false
           Show Trail: false
           Value: true
-        morty/laser_scan_link:
+        front_caster:
           Alpha: 1
           Show Axes: false
           Show Trail: false
           Value: true
-        morty/standoff_back_left:
+        laser_scan_link:
           Alpha: 1
           Show Axes: false
           Show Trail: false
           Value: true
-        morty/standoff_back_right:
+        standoff_back_left:
           Alpha: 1
           Show Axes: false
           Show Trail: false
           Value: true
-        morty/standoff_front_left:
+        standoff_back_right:
           Alpha: 1
           Show Axes: false
           Show Trail: false
           Value: true
-        morty/standoff_front_right:
+        standoff_front_left:
           Alpha: 1
           Show Axes: false
           Show Trail: false
           Value: true
-        morty/top_plate:
+        standoff_front_right:
           Alpha: 1
           Show Axes: false
           Show Trail: false
           Value: true
-        morty/wheel_left_link:
+        top_plate:
           Alpha: 1
           Show Axes: false
           Show Trail: false
           Value: true
-        morty/wheel_right_link:
+        wheel_left_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        wheel_right_link:
           Alpha: 1
           Show Axes: false
           Show Trail: false
@@ -168,32 +167,66 @@ Visualization Manager:
       Update Interval: 0
       Value: true
       Visual Enabled: true
-    - Alpha: 1
-      Class: rviz_default_plugins/RobotModel
-      Collision Enabled: false
-      Description File: ""
-      Description Source: Topic
-      Description Topic:
-        Depth: 5
-        Durability Policy: Volatile
-        History Policy: Keep Last
-        Reliability Policy: Reliable
-        Value: /rick/robot_description
-      Enabled: false
-      Links:
-        All Links Enabled: true
-        Expand Joint Details: false
-        Expand Link Details: false
-        Expand Tree: false
-        Link Tree Style: Links in Alphabetic Order
-      Mass Properties:
-        Inertia: false
-        Mass: false
-      Name: RobotModel
-      TF Prefix: ""
+    - Class: rviz_default_plugins/TF
+      Enabled: true
+      Frame Timeout: 15
+      Frames:
+        All Enabled: true
+        base_footprint:
+          Value: true
+        morty/back_caster:
+          Value: true
+        morty/base_footprint:
+          Value: true
+        morty/base_link:
+          Value: true
+        morty/front_caster:
+          Value: true
+        morty/laser_scan_link:
+          Value: true
+        morty/odom:
+          Value: true
+        morty/standoff_back_left:
+          Value: true
+        morty/standoff_back_right:
+          Value: true
+        morty/standoff_front_left:
+          Value: true
+        morty/standoff_front_right:
+          Value: true
+        morty/top_plate:
+          Value: true
+        wheel_left_link:
+          Value: true
+        wheel_right_link:
+          Value: true
+      Marker Scale: 1
+      Name: TF
+      Show Arrows: true
+      Show Axes: true
+      Show Names: false
+      Tree:
+        morty/odom:
+          morty/base_footprint:
+            morty/base_link:
+              morty/back_caster:
+                {}
+              morty/front_caster:
+                {}
+              morty/laser_scan_link:
+                {}
+              morty/standoff_back_left:
+                {}
+              morty/standoff_back_right:
+                {}
+              morty/standoff_front_left:
+                {}
+              morty/standoff_front_right:
+                {}
+              morty/top_plate:
+                {}
       Update Interval: 0
-      Value: false
-      Visual Enabled: true
+      Value: true
   Enabled: true
   Global Options:
     Background Color: 48; 48; 48
@@ -240,7 +273,7 @@ Visualization Manager:
   Views:
     Current:
       Class: rviz_default_plugins/Orbit
-      Distance: 2.2081966400146484
+      Distance: 2.024146318435669
       Enable Stereo Rendering:
         Stereo Eye Separation: 0.05999999865889549
         Stereo Focal Distance: 1
