@@ -30,8 +30,7 @@ def generate_launch_description():
         output='screen',
         parameters=[{
             'robot_description': open(urdf_path).read(),
-            'use_sim_time': True,
-            'frame_prefix': 'morty/'
+            'use_sim_time': True
         }]
     )
 
@@ -41,7 +40,7 @@ def generate_launch_description():
         executable='spawn_entity.py',
         arguments=[
             '-entity', robot_name,
-            '-file', urdf_path,
+            '-topic', '/robot_description',
             '-x', '0.0', '-y', '0.0', '-z', '0.2'
         ],
         output='screen'

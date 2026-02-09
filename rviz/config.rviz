@@ -173,29 +173,27 @@ Visualization Manager:
       Frame Timeout: 15
       Frames:
         All Enabled: true
+        back_caster:
+          Value: true
         base_footprint:
           Value: true
-        morty/back_caster:
+        base_link:
           Value: true
-        morty/base_footprint:
+        front_caster:
           Value: true
-        morty/base_link:
+        laser_scan_link:
           Value: true
-        morty/front_caster:
+        odom:
           Value: true
-        morty/laser_scan_link:
+        standoff_back_left:
           Value: true
-        morty/odom:
+        standoff_back_right:
           Value: true
-        morty/standoff_back_left:
+        standoff_front_left:
           Value: true
-        morty/standoff_back_right:
+        standoff_front_right:
           Value: true
-        morty/standoff_front_left:
-          Value: true
-        morty/standoff_front_right:
-          Value: true
-        morty/top_plate:
+        top_plate:
           Value: true
         wheel_left_link:
           Value: true
@@ -207,32 +205,35 @@ Visualization Manager:
       Show Axes: true
       Show Names: false
       Tree:
-        morty/base_footprint:
-          morty/base_link:
-            morty/back_caster:
+        odom:
+          base_footprint:
+            base_link:
+              back_caster:
+                {}
+              front_caster:
+                {}
+              laser_scan_link:
+                {}
+              standoff_back_left:
+                {}
+              standoff_back_right:
+                {}
+              standoff_front_left:
+                {}
+              standoff_front_right:
+                {}
+              top_plate:
+                {}
+            wheel_left_link:
               {}
-            morty/front_caster:
+            wheel_right_link:
               {}
-            morty/laser_scan_link:
-              {}
-            morty/standoff_back_left:
-              {}
-            morty/standoff_back_right:
-              {}
-            morty/standoff_front_left:
-              {}
-            morty/standoff_front_right:
-              {}
-            morty/top_plate:
-              {}
-        morty/odom:
-          {}
       Update Interval: 0
       Value: true
   Enabled: true
   Global Options:
     Background Color: 48; 48; 48
-    Fixed Frame: morty/odom
+    Fixed Frame: odom
     Frame Rate: 30
   Name: root
   Tools:
@@ -290,10 +291,10 @@ Visualization Manager:
       Invert Z Axis: false
       Name: Current View
       Near Clip Distance: 0.009999999776482582
-      Pitch: 0.5403979420661926
+      Pitch: 0.16039815545082092
       Target Frame: <Fixed Frame>
       Value: Orbit (rviz)
-      Yaw: 0.16039830446243286
+      Yaw: 5.663578987121582
     Saved: ~
 Window Geometry:
   Displays:
