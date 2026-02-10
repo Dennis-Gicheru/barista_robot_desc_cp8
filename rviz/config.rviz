@@ -7,8 +7,8 @@ Panels:
         - /Global Options1
         - /Status1
         - /RobotModel1
-        - /TF1
-      Splitter Ratio: 0.6205882430076599
+        - /LaserScan1
+      Splitter Ratio: 0.5
     Tree Height: 548
   - Class: rviz_common/Selection
     Name: Selection
@@ -27,7 +27,7 @@ Panels:
     Experimental: false
     Name: Time
     SyncMode: 0
-    SyncSource: ""
+    SyncSource: LaserScan
 Visualization Manager:
   Class: ""
   Displays:
@@ -50,40 +50,6 @@ Visualization Manager:
       Reference Frame: <Fixed Frame>
       Value: true
     - Alpha: 1
-      Autocompute Intensity Bounds: true
-      Autocompute Value Bounds:
-        Max Value: 10
-        Min Value: -10
-        Value: true
-      Axis: Z
-      Channel Name: intensity
-      Class: rviz_default_plugins/LaserScan
-      Color: 255; 255; 255
-      Color Transformer: ""
-      Decay Time: 0
-      Enabled: true
-      Invert Rainbow: false
-      Max Color: 255; 255; 255
-      Max Intensity: 4096
-      Min Color: 0; 0; 0
-      Min Intensity: 0
-      Name: LaserScan
-      Position Transformer: ""
-      Selectable: true
-      Size (Pixels): 3
-      Size (m): 0.009999999776482582
-      Style: Flat Squares
-      Topic:
-        Depth: 5
-        Durability Policy: Volatile
-        Filter size: 10
-        History Policy: Keep Last
-        Reliability Policy: Reliable
-        Value: ""
-      Use Fixed Frame: true
-      Use rainbow: true
-      Value: true
-    - Alpha: 1
       Class: rviz_default_plugins/RobotModel
       Collision Enabled: false
       Description File: ""
@@ -93,7 +59,7 @@ Visualization Manager:
         Durability Policy: Volatile
         History Policy: Keep Last
         Reliability Policy: Reliable
-        Value: /robot_description
+        Value: /morty/robot_description
       Enabled: true
       Links:
         All Links Enabled: true
@@ -101,61 +67,61 @@ Visualization Manager:
         Expand Link Details: false
         Expand Tree: false
         Link Tree Style: Links in Alphabetic Order
-        back_caster:
+        morty/back_caster:
           Alpha: 1
           Show Axes: false
           Show Trail: false
           Value: true
-        base_footprint:
+        morty/base_footprint:
           Alpha: 1
           Show Axes: false
           Show Trail: false
-        base_link:
-          Alpha: 1
-          Show Axes: false
-          Show Trail: false
-          Value: true
-        front_caster:
+        morty/base_link:
           Alpha: 1
           Show Axes: false
           Show Trail: false
           Value: true
-        laser_scan_link:
+        morty/front_caster:
           Alpha: 1
           Show Axes: false
           Show Trail: false
           Value: true
-        standoff_back_left:
+        morty/laser_scan_link:
           Alpha: 1
           Show Axes: false
           Show Trail: false
           Value: true
-        standoff_back_right:
+        morty/standoff_back_left:
           Alpha: 1
           Show Axes: false
           Show Trail: false
           Value: true
-        standoff_front_left:
+        morty/standoff_back_right:
           Alpha: 1
           Show Axes: false
           Show Trail: false
           Value: true
-        standoff_front_right:
+        morty/standoff_front_left:
           Alpha: 1
           Show Axes: false
           Show Trail: false
           Value: true
-        top_plate:
+        morty/standoff_front_right:
           Alpha: 1
           Show Axes: false
           Show Trail: false
           Value: true
-        wheel_left_link:
+        morty/top_plate:
           Alpha: 1
           Show Axes: false
           Show Trail: false
           Value: true
-        wheel_right_link:
+        morty/wheel_left_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        morty/wheel_right_link:
           Alpha: 1
           Show Axes: false
           Show Trail: false
@@ -173,31 +139,31 @@ Visualization Manager:
       Frame Timeout: 15
       Frames:
         All Enabled: true
-        back_caster:
+        morty/back_caster:
           Value: true
-        base_footprint:
+        morty/base_footprint:
           Value: true
-        base_link:
+        morty/base_link:
           Value: true
-        front_caster:
+        morty/front_caster:
           Value: true
-        laser_scan_link:
+        morty/laser_scan_link:
           Value: true
-        odom:
+        morty/odom:
           Value: true
-        standoff_back_left:
+        morty/standoff_back_left:
           Value: true
-        standoff_back_right:
+        morty/standoff_back_right:
           Value: true
-        standoff_front_left:
+        morty/standoff_front_left:
           Value: true
-        standoff_front_right:
+        morty/standoff_front_right:
           Value: true
-        top_plate:
+        morty/top_plate:
           Value: true
-        wheel_left_link:
+        morty/wheel_left_link:
           Value: true
-        wheel_right_link:
+        morty/wheel_right_link:
           Value: true
       Marker Scale: 1
       Name: TF
@@ -205,35 +171,69 @@ Visualization Manager:
       Show Axes: true
       Show Names: false
       Tree:
-        odom:
-          base_footprint:
-            base_link:
-              back_caster:
+        morty/odom:
+          morty/base_footprint:
+            morty/base_link:
+              morty/back_caster:
                 {}
-              front_caster:
+              morty/front_caster:
                 {}
-              laser_scan_link:
+              morty/laser_scan_link:
                 {}
-              standoff_back_left:
+              morty/standoff_back_left:
                 {}
-              standoff_back_right:
+              morty/standoff_back_right:
                 {}
-              standoff_front_left:
+              morty/standoff_front_left:
                 {}
-              standoff_front_right:
+              morty/standoff_front_right:
                 {}
-              top_plate:
+              morty/top_plate:
                 {}
-            wheel_left_link:
-              {}
-            wheel_right_link:
-              {}
+              morty/wheel_left_link:
+                {}
+              morty/wheel_right_link:
+                {}
       Update Interval: 0
+      Value: true
+    - Alpha: 1
+      Autocompute Intensity Bounds: true
+      Autocompute Value Bounds:
+        Max Value: 10
+        Min Value: -10
+        Value: true
+      Axis: Z
+      Channel Name: intensity
+      Class: rviz_default_plugins/LaserScan
+      Color: 255; 255; 255
+      Color Transformer: Intensity
+      Decay Time: 0
+      Enabled: true
+      Invert Rainbow: false
+      Max Color: 255; 255; 255
+      Max Intensity: 0
+      Min Color: 0; 0; 0
+      Min Intensity: 0
+      Name: LaserScan
+      Position Transformer: XYZ
+      Selectable: true
+      Size (Pixels): 3
+      Size (m): 0.009999999776482582
+      Style: Flat Squares
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        Filter size: 10
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /morty/scan
+      Use Fixed Frame: true
+      Use rainbow: true
       Value: true
   Enabled: true
   Global Options:
     Background Color: 48; 48; 48
-    Fixed Frame: odom
+    Fixed Frame: morty/odom
     Frame Rate: 30
   Name: root
   Tools:
@@ -276,7 +276,7 @@ Visualization Manager:
   Views:
     Current:
       Class: rviz_default_plugins/Orbit
-      Distance: 2.024146318435669
+      Distance: 2.1567115783691406
       Enable Stereo Rendering:
         Stereo Eye Separation: 0.05999999865889549
         Stereo Focal Distance: 1
@@ -291,10 +291,10 @@ Visualization Manager:
       Invert Z Axis: false
       Name: Current View
       Near Clip Distance: 0.009999999776482582
-      Pitch: 0.16039815545082092
+      Pitch: 0.29479679465293884
       Target Frame: <Fixed Frame>
       Value: Orbit (rviz)
-      Yaw: 5.663578987121582
+      Yaw: 6.088582992553711
     Saved: ~
 Window Geometry:
   Displays:
