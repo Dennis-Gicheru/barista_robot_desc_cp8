@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
-  <xacro:macro name="drive_wheel" params="robot_name wheel_name y_offset">
+  <xacro:macro name="drive_wheel" params="robot_name wheel_name y_offset flip_axis">
 
     <xacro:property name="wheel_radius" value="0.0352"/>
     <xacro:property name="wheel_width" value="0.0206"/>
@@ -23,7 +23,7 @@
       <parent link="${robot_name}/base_link"/>
       <child link="${robot_name}/${wheel_name}_link"/>
       <origin xyz="0 ${y_offset} -0.0775" rpy="-1.5708 0 0"/>
-      <axis xyz="0 0 1"/>
+      <axis xyz="0 0 ${flip_axis}"/>
     </joint>
 
   </xacro:macro>

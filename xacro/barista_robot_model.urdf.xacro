@@ -41,8 +41,8 @@
   <xacro:include filename="$(find barista_robot_description)/xacro/cup_holder_tray.xacro" />
   <xacro:include filename="$(find barista_robot_description)/xacro/laser_scanner.xacro" />
 
-  <xacro:drive_wheel robot_name="$(arg robot_name)" wheel_name="wheel_left" y_offset="0.178" />
-  <xacro:drive_wheel robot_name="$(arg robot_name)" wheel_name="wheel_right" y_offset="-0.178" />
+  <xacro:drive_wheel robot_name="$(arg robot_name)" wheel_name="wheel_left" y_offset="0.178" flip_axis="1" />
+  <xacro:drive_wheel robot_name="$(arg robot_name)" wheel_name="wheel_right" y_offset="-0.178" flip_axis="-1" />
 
   <xacro:caster_wheel robot_name="$(arg robot_name)" location="front" x_pos="0.13" />
   <xacro:caster_wheel robot_name="$(arg robot_name)" location="back" x_pos="-0.13" />
@@ -75,7 +75,7 @@
       <publish_wheel_tf>true</publish_wheel_tf>
       
       <odometry_frame>$(arg robot_name)/odom</odometry_frame>
-      <robot_base_frame>$(arg robot_name)/base_link</robot_base_frame>
+      <robot_base_frame>$(arg robot_name)/base_footprint</robot_base_frame>
     </plugin>
   </gazebo>
   
