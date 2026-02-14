@@ -7,11 +7,12 @@ Panels:
         - /Global Options1
         - /Status1
         - /RobotModel1
-        - /RobotModel1/Status1
+        - /RobotModel1/Description Topic1
         - /TF1
         - /LaserScan1
+        - /LaserScan1/Topic1
         - /RobotModel2
-        - /RobotModel2/Status1
+        - /RobotModel2/Description Topic1
       Splitter Ratio: 0.5
     Tree Height: 548
   - Class: rviz_common/Selection
@@ -62,7 +63,7 @@ Visualization Manager:
         Depth: 5
         Durability Policy: Volatile
         History Policy: Keep Last
-        Reliability Policy: Reliable
+        Reliability Policy: Best Effort
         Value: /rick/robot_description
       Enabled: true
       Links:
@@ -205,49 +206,51 @@ Visualization Manager:
       Tree:
         world:
           morty/odom:
-            morty/base_link:
-              morty/back_caster:
-                {}
-              morty/front_caster:
-                {}
-              morty/laser_scan_link:
-                {}
-              morty/standoff_back_left:
-                {}
-              morty/standoff_back_right:
-                {}
-              morty/standoff_front_left:
-                {}
-              morty/standoff_front_right:
-                {}
-              morty/top_plate:
-                {}
-              morty/wheel_left_link:
-                {}
-              morty/wheel_right_link:
-                {}
+            morty/base_footprint:
+              morty/base_link:
+                morty/back_caster:
+                  {}
+                morty/front_caster:
+                  {}
+                morty/laser_scan_link:
+                  {}
+                morty/standoff_back_left:
+                  {}
+                morty/standoff_back_right:
+                  {}
+                morty/standoff_front_left:
+                  {}
+                morty/standoff_front_right:
+                  {}
+                morty/top_plate:
+                  {}
+                morty/wheel_left_link:
+                  {}
+                morty/wheel_right_link:
+                  {}
           rick/odom:
-            rick/base_link:
-              rick/back_caster:
-                {}
-              rick/front_caster:
-                {}
-              rick/laser_scan_link:
-                {}
-              rick/standoff_back_left:
-                {}
-              rick/standoff_back_right:
-                {}
-              rick/standoff_front_left:
-                {}
-              rick/standoff_front_right:
-                {}
-              rick/top_plate:
-                {}
-              rick/wheel_left_link:
-                {}
-              rick/wheel_right_link:
-                {}
+            rick/base_footprint:
+              rick/base_link:
+                rick/back_caster:
+                  {}
+                rick/front_caster:
+                  {}
+                rick/laser_scan_link:
+                  {}
+                rick/standoff_back_left:
+                  {}
+                rick/standoff_back_right:
+                  {}
+                rick/standoff_front_left:
+                  {}
+                rick/standoff_front_right:
+                  {}
+                rick/top_plate:
+                  {}
+                rick/wheel_left_link:
+                  {}
+                rick/wheel_right_link:
+                  {}
       Update Interval: 0
       Value: true
     - Alpha: 1
@@ -279,7 +282,7 @@ Visualization Manager:
         Durability Policy: Volatile
         Filter size: 10
         History Policy: Keep Last
-        Reliability Policy: Reliable
+        Reliability Policy: Best Effort
         Value: /morty/scan
       Use Fixed Frame: true
       Use rainbow: true
@@ -293,7 +296,7 @@ Visualization Manager:
         Depth: 5
         Durability Policy: Volatile
         History Policy: Keep Last
-        Reliability Policy: Reliable
+        Reliability Policy: Best Effort
         Value: /morty/robot_description
       Enabled: true
       Links:
@@ -415,7 +418,7 @@ Visualization Manager:
   Views:
     Current:
       Class: rviz_default_plugins/Orbit
-      Distance: 9.018735885620117
+      Distance: 8.17794418334961
       Enable Stereo Rendering:
         Stereo Eye Separation: 0.05999999865889549
         Stereo Focal Distance: 1
@@ -430,10 +433,10 @@ Visualization Manager:
       Invert Z Axis: false
       Name: Current View
       Near Clip Distance: 0.009999999776482582
-      Pitch: 0.24479690194129944
+      Pitch: 0.47479701042175293
       Target Frame: <Fixed Frame>
       Value: Orbit (rviz)
-      Yaw: 0.5803980231285095
+      Yaw: 0.9403981566429138
     Saved: ~
 Window Geometry:
   Displays:

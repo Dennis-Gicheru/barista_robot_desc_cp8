@@ -25,20 +25,18 @@ def generate_launch_description():
     # Gazebo Path
     gazebo_ros_pkg = get_package_share_directory('gazebo_ros')
 
-    # ========================================================================
     # 2. DEFINE THE FLEET
-    # ========================================================================
+    
     robots = [
-        {'name': 'rick',  'x': '0.0', 'y': '0.0', 'z': '0.2', 'delay': 0.0},
-        {'name': 'morty', 'x': '1.0', 'y': '1.0', 'z': '0.2', 'delay': 2.0} # 2s delay is usually enough
+        {'name': 'rick','color': 'Red', 'x': '0.0', 'y': '0.0', 'z': '0.2', 'delay': 0.0},
+        {'name': 'morty', 'color': 'Blue', 'x': '1.0', 'y': '1.0', 'z': '0.2', 'delay': 2.0} 
     ]
 
     # Initialize list of nodes
     nodes_to_start = []
 
-    # ========================================================================
+   
     # 3. STATIC NODES (Gazebo & RViz)
-    # ========================================================================
     
     # Start Gazebo Environment
     gazebo = IncludeLaunchDescription(
@@ -59,14 +57,14 @@ def generate_launch_description():
     )
     nodes_to_start.append(rviz_node)
 
-    # ========================================================================
+   
     # 4. ROBOT GENERATION LOOP
-    # ========================================================================
+
     for robot in robots:
         
         # A. Process Xacro
     
-        doc = xacro.process_file(xacro_path, mappings={'robot_name': robot['name']})
+        doc = xacro.process_file(xacro_path, mappings={'robot_name': robot['name'],'robot_color': robot['color']})
         robot_desc_xml = doc.toxml()
 
         # B. Robot State Publisher
@@ -84,7 +82,6 @@ def generate_launch_description():
         )
 
         # C. Spawn Entity (with Timer)
-        # The TimerAction delays the spawning of the second robot
         spawn_node = TimerAction(
             period=robot['delay'],
             actions=[Node(
@@ -94,7 +91,7 @@ def generate_launch_description():
                 namespace=robot['name'],
                 arguments=[
                     '-entity', robot['name'],
-                    '-topic', 'robot_description', # Looks for /<namespace>/robot_description
+                    '-topic', 'robot_description', 
                     '-x', robot['x'], 
                     '-y', robot['y'], 
                     '-z', robot['z']
@@ -109,8 +106,8 @@ def generate_launch_description():
             name=f"static_transform_publisher_{robot['name']}",
             arguments=[
                 robot['x'], robot['y'], '0', '0', '0', '0', # X, Y, Z, Roll, Pitch, Yaw
-                'world',                   # Parent Frame (Global)
-                f"{robot['name']}/odom"    # Child Frame (Local)
+                'world',                   
+                f"{robot['name']}/odom"    
             ],
             output='screen'
         )

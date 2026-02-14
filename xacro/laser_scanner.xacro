@@ -17,20 +17,20 @@
     <joint name="${robot_name}/laser_scan_joint" type="fixed">
       <parent link="${robot_name}/base_link"/>
       <child link="${robot_name}/laser_scan_link"/>
-      <origin xyz="0.11 0 0.075" rpy="0 0 0"/>
+      <origin xyz="0.11 0 0.32" rpy="0 0 0"/>
     </joint>
 
     <gazebo reference="${robot_name}/laser_scan_link">
       <sensor name="lidar" type="ray">
         <visualize>true</visualize>
-        <update_rate>5</update_rate>
+        <update_rate>10</update_rate>
         <ray>
           <scan>
             <horizontal>
               <samples>360</samples>
               <resolution>1</resolution>
-              <min_angle>0</min_angle>
-              <max_angle>6.28</max_angle>
+              <min_angle>-3.14159</min_angle>
+              <max_angle>3.14159</max_angle>
             </horizontal>
           </scan>
           <range><min>0.12</min><max>10.0</max></range>
