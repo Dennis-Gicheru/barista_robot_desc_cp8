@@ -8,7 +8,7 @@
     <link name="${robot_name}/${wheel_name}_link">
       <visual>
         <geometry><cylinder radius="${wheel_radius}" length="${wheel_width}"/></geometry>
-        <material name="black"/>
+        <material name="Black"/>
       </visual>
       <collision>
         <geometry><cylinder radius="${wheel_radius}" length="${wheel_width}"/></geometry>

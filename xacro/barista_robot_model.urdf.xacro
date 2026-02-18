@@ -7,9 +7,9 @@
   <xacro:property name="base_radius" value="0.178"/>
   <xacro:property name="base_length" value="0.155"/>
 
-  <material name="blue"><color rgba="0 0 1 1"/></material>
-  <material name="black"><color rgba="0 0 0 1"/></material>
-  <material name="white"><color rgba="1 1 1 1"/></material>
+  <material name="Blue"><color rgba="0 0 1 1"/></material>
+  <material name="Black"><color rgba="0 0 0 1"/></material>
+  <material name="White"><color rgba="1 1 1 1"/></material>
   <material name="Red"><color rgba="1 0 0 1"/></material>
 
   <link name="$(arg robot_name)/base_footprint"/>
@@ -48,12 +48,12 @@
   <xacro:caster_wheel robot_name="$(arg robot_name)" location="front" x_pos="0.13" />
   <xacro:caster_wheel robot_name="$(arg robot_name)" location="back" x_pos="-0.13" />
 
-  <xacro:standoff_rod robot_name="$(arg robot_name)" rod_name="standoff_front_left"  x_pos="0.12"  y_pos="0.12" />
-  <xacro:standoff_rod robot_name="$(arg robot_name)" rod_name="standoff_front_right" x_pos="0.12"  y_pos="-0.12" />
-  <xacro:standoff_rod robot_name="$(arg robot_name)" rod_name="standoff_back_left"   x_pos="-0.12" y_pos="0.12" />
-  <xacro:standoff_rod robot_name="$(arg robot_name)" rod_name="standoff_back_right"  x_pos="-0.12" y_pos="-0.12" />
+  <xacro:standoff_rod robot_name="$(arg robot_name)" rod_name="standoff_front_left"  x_pos="0.06"  y_pos="0.06" />
+  <xacro:standoff_rod robot_name="$(arg robot_name)" rod_name="standoff_front_right" x_pos="0.06"  y_pos="-0.06" />
+  <xacro:standoff_rod robot_name="$(arg robot_name)" rod_name="standoff_back_left"   x_pos="-0.06" y_pos="0.06" />
+  <xacro:standoff_rod robot_name="$(arg robot_name)" rod_name="standoff_back_right"  x_pos="-0.06" y_pos="-0.06" />
 
-  <xacro:cup_holder_tray robot_name="$(arg robot_name)" tray_name="top_plate" />
+  <xacro:cup_holder_tray robot_name="$(arg robot_name)" tray_name="top_plate" color="$(arg robot_color)" />
 
   <xacro:if value="$(arg include_laser)">
     <xacro:laser_scanner robot_name="$(arg robot_name)"/>

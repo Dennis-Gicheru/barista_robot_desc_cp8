@@ -5,7 +5,7 @@
     <link name="${robot_name}/${rod_name}">
       <visual>
         <geometry><cylinder radius="${radius}" length="${length}"/></geometry>
-        <material name="white"/>
+        <material name="White"/>
       </visual>
       <collision>
         <geometry><cylinder radius="${radius}" length="${length}"/></geometry>
