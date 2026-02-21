@@ -8,9 +8,7 @@ import xacro
 
 def generate_launch_description():
 
-    # ========================================================================
-    # 1. SETUP PATHS
-    # ========================================================================
+    # 1. SETUP PATHS    
     pkg_name = 'barista_robot_description'
     pkg_share = get_package_share_directory(pkg_name)
 
@@ -25,7 +23,7 @@ def generate_launch_description():
     # Gazebo Path
     gazebo_ros_pkg = get_package_share_directory('gazebo_ros')
 
-    # 2. DEFINE THE FLEET
+    # 2.THE FLEET
     
     robots = [
         {'name': 'rick','color': 'Red', 'x': '0.0', 'y': '0.0', 'z': '0.2', 'delay': 0.0},
@@ -58,7 +56,7 @@ def generate_launch_description():
     nodes_to_start.append(rviz_node)
 
    
-    # 4. ROBOT GENERATION LOOP
+    # 4. ROBOT LOOP
 
     for robot in robots:
         
@@ -78,10 +76,11 @@ def generate_launch_description():
             parameters=[{
                 'robot_description': robot_desc_xml,
                 'use_sim_time': True
+
             }]
         )
 
-        # C. Spawn Entity (with Timer)
+        # C. Spawn Entity 
         spawn_node = TimerAction(
             period=robot['delay'],
             actions=[Node(
@@ -91,7 +90,7 @@ def generate_launch_description():
                 namespace=robot['name'],
                 arguments=[
                     '-entity', robot['name'],
-                    '-topic', 'robot_description', 
+                    '-topic', f'/{robot["name"]}/robot_description', 
                     '-x', robot['x'], 
                     '-y', robot['y'], 
                     '-z', robot['z']
