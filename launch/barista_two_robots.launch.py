@@ -27,7 +27,7 @@ def generate_launch_description():
     
     robots = [
         {'name': 'rick','color': 'Red', 'x': '0.0', 'y': '0.0', 'z': '0.2', 'delay': 0.0},
-        {'name': 'morty', 'color': 'Blue', 'x': '1.0', 'y': '1.0', 'z': '0.2', 'delay': 5.0} 
+        {'name': 'morty', 'color': 'Blue', 'x': '1.0', 'y': '1.0', 'z': '0.2', 'delay': 10.0} 
     ]
 
     # Initialize list of nodes
