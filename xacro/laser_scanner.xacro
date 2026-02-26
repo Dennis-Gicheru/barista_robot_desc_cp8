@@ -9,8 +9,7 @@
       </inertial>
       <visual>
         <geometry>
-          <cylinder radius="0.03" length="0.05"/>
-          <!-- <mesh filename="package://barista_robot_description/meshes/hokuyo3d.dae"/> -->
+          <mesh filename="package://barista_robot_description/meshes/hokuyo3d.dae"/>
         </geometry>
       </visual>
     </link>
