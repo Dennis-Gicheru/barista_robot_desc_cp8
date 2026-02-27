@@ -11,16 +11,32 @@ def generate_launch_description():
     # 1. SETUP PATHS    
     pkg_name = 'barista_robot_description'
     pkg_share = get_package_share_directory(pkg_name)
+
+    # File Names
+    xacro_file_name = 'barista_robot_model.urdf.xacro'
+    rviz_file_name  = 'config.rviz' 
+
+    # Full Paths
+    xacro_path = os.path.join(pkg_share, 'xacro', xacro_file_name)
+    rviz_path  = os.path.join(pkg_share, 'rviz', rviz_file_name)
+    
+    # Gazebo Path
     gazebo_ros_pkg = get_package_share_directory('gazebo_ros')
 
-    xacro_path = os.path.join(pkg_share, 'xacro', 'barista_robot_model.urdf.xacro')
-    rviz_path  = os.path.join(pkg_share, 'rviz', 'config.rviz')
+    # 2. THE FLEET
+    robots = [
+        {'name': 'rick', 'color': 'Red', 'x': '0.0', 'y': '0.0', 'z': '0.2', 'delay': 0.0},
+        {'name': 'morty', 'color': 'Blue', 'x': '1.0', 'y': '1.0', 'z': '0.2', 'delay': 10.0} 
+    ]
 
+    # Initialize list of nodes
     nodes_to_start = []
-
-    # 2. STATIC ENVIRONMENT NODES (Gazebo & RViz)
+   
+    # 3. STATIC NODES (Gazebo & RViz)
     gazebo = IncludeLaunchDescription(
-        PythonLaunchDescriptionSource(os.path.join(gazebo_ros_pkg, 'launch', 'gazebo.launch.py'))
+        PythonLaunchDescriptionSource(
+            os.path.join(gazebo_ros_pkg, 'launch', 'gazebo.launch.py')
+        )
     )
     nodes_to_start.append(gazebo)
 
@@ -34,82 +50,61 @@ def generate_launch_description():
     )
     nodes_to_start.append(rviz_node)
 
-    # ==========================================
-    # 3. ROBOT 1: RICK
-    # ==========================================
-    
-    rick_doc = xacro.process_file(xacro_path, mappings={'robot_name': 'rick', 'robot_color': 'Red'})
-    rick_desc_xml = rick_doc.toxml()
+    # 4. ROBOT LOOP
+    for robot in robots:
+        
+        # A. Process Xacro
+        doc = xacro.process_file(xacro_path, mappings={'robot_name': robot['name'],'robot_color': robot['color']})
+        robot_desc_xml = doc.toxml()
 
-    rick_rsp = Node(
-        package='robot_state_publisher',
-        executable='robot_state_publisher',
-        name='robot_state_publisher_rick',
-        namespace='rick',
-        output='screen',
-        parameters=[{'robot_description': rick_desc_xml, 'use_sim_time': True}]
-    )
-    nodes_to_start.append(rick_rsp)
+        # B. Robot State Publisher
+        rsp_node = Node(
+            package='robot_state_publisher',
+            executable='robot_state_publisher',
+            name=f"robot_state_publisher_{robot['name']}",
+            namespace=robot['name'],
+            output='screen',
+            parameters=[{
+                'robot_description': robot_desc_xml,
+                'use_sim_time': True
+            }]
+        )
 
-    rick_spawn = TimerAction(
-        period=0.0,
-        actions=[Node(
-            package='gazebo_ros',
-            executable='spawn_entity.py',
-            name='spawn_rick',
-            namespace='rick',
-            arguments=['-entity', 'rick', '-topic', '/rick/robot_description', '-x', '0.0', '-y', '0.0', '-z', '0.2'],
+        # C. Spawn Entity 
+        spawn_node = TimerAction(
+            period=robot['delay'],
+            actions=[Node(
+                package='gazebo_ros',
+                executable='spawn_entity.py',
+                name=f"spawn_{robot['name']}",
+                namespace=robot['name'],
+                arguments=[
+                    '-entity', robot['name'],
+                    '-topic', f'/{robot["name"]}/robot_description', 
+                    '-x', robot['x'], 
+                    '-y', robot['y'], 
+                    '-z', robot['z']
+                ],
+                output='screen'
+            )]
+        )
+
+        # D. Static Transform Publisher
+        static_tf_node = Node(
+            package='tf2_ros',
+            executable='static_transform_publisher',
+            name=f"static_transform_publisher_{robot['name']}",
+            arguments=[
+                '--x', robot['x'], '--y', robot['y'], '--z', '0.0',
+                '--yaw', '0.0', '--pitch', '0.0', '--roll', '0.0',
+                '--frame-id', 'world', '--child-frame-id', f"{robot['name']}/odom"
+            ],
+            parameters=[{'use_sim_time': True}],
             output='screen'
-        )]
-    )
-    nodes_to_start.append(rick_spawn)
+        )
 
-    rick_tf = Node(
-        package='tf2_ros',
-        executable='static_transform_publisher',
-        name='static_transform_publisher_rick',
-        arguments=['0.0', '0.0', '0', '0', '0', '0', 'world', 'rick/odom'],
-        output='screen'
-    )
-    nodes_to_start.append(rick_tf)
-
-    # ==========================================
-    # 4. ROBOT 2: MORTY
-    # ==========================================
-    
-    morty_doc = xacro.process_file(xacro_path, mappings={'robot_name': 'morty', 'robot_color': 'Blue'})
-    morty_desc_xml = morty_doc.toxml()
-
-    morty_rsp = Node(
-        package='robot_state_publisher',
-        executable='robot_state_publisher',
-        name='robot_state_publisher_morty',
-        namespace='morty',
-        output='screen',
-        parameters=[{'robot_description': morty_desc_xml, 'use_sim_time': True}]
-    )
-    nodes_to_start.append(morty_rsp)
-
-    morty_spawn = TimerAction(
-        period=10.0,
-        actions=[Node(
-            package='gazebo_ros',
-            executable='spawn_entity.py',
-            name='spawn_morty',
-            namespace='morty',
-            arguments=['-entity', 'morty', '-topic', '/morty/robot_description', '-x', '1.0', '-y', '1.0', '-z', '0.2'],
-            output='screen'
-        )]
-    )
-    nodes_to_start.append(morty_spawn)
-
-    morty_tf = Node(
-        package='tf2_ros',
-        executable='static_transform_publisher',
-        name='static_transform_publisher_morty',
-        arguments=['1.0', '1.0', '0', '0', '0', '0', 'world', 'morty/odom'],
-        output='screen'
-    )
-    nodes_to_start.append(morty_tf)
+        nodes_to_start.append(static_tf_node)
+        nodes_to_start.append(rsp_node)
+        nodes_to_start.append(spawn_node)
 
     return LaunchDescription(nodes_to_start)
