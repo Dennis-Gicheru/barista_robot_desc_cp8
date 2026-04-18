@@ -17,7 +17,7 @@
     <joint name="${robot_name}/laser_scan_joint" type="fixed">
       <parent link="${robot_name}/base_link"/>
       <child link="${robot_name}/laser_scan_link"/>
-      <origin xyz="0.11 0 0.32" rpy="0 0 0"/>
+      <origin xyz="0 0 0.06" rpy="0 0 0"/>
     </joint>
 
     <gazebo reference="${robot_name}/laser_scan_link">

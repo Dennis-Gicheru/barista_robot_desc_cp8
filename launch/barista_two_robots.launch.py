@@ -1,9 +1,10 @@
 import os
 import xacro
-from ament_index_python.packages import get_package_share_directory
+from ament_index_python.packages import get_package_share_directory, get_package_prefix
 from launch import LaunchDescription
 from launch.actions import IncludeLaunchDescription, TimerAction
 from launch.launch_description_sources import PythonLaunchDescriptionSource
+from launch.substitutions import LaunchConfiguration
 from launch_ros.actions import Node
 
 def generate_launch_description():
@@ -11,6 +12,7 @@ def generate_launch_description():
     # 1. SETUP PATHS    
     pkg_name = 'barista_robot_description'
     pkg_share = get_package_share_directory(pkg_name)
+    install_dir = get_package_prefix(pkg_name)
 
     # File Names
     xacro_file_name = 'barista_robot_model.urdf.xacro'
@@ -23,20 +25,48 @@ def generate_launch_description():
     # Gazebo Path
     gazebo_ros_pkg = get_package_share_directory('gazebo_ros')
 
-    # 2. THE FLEET
+    # 2. GAZEBO ENVIRONMENT VARIABLES
+    # This ensures Gazebo can locate the 3D meshes (.dae/.stl) and plugins (.so)
+    gazebo_models_path = os.path.join(pkg_share, 'models')
+    
+    if 'GAZEBO_MODEL_PATH' in os.environ:
+        os.environ['GAZEBO_MODEL_PATH'] = os.environ['GAZEBO_MODEL_PATH'] + \
+            ':' + install_dir + '/share' + ':' + gazebo_models_path
+    else:
+        os.environ['GAZEBO_MODEL_PATH'] = install_dir + \
+            "/share" + ':' + gazebo_models_path
+
+    if 'GAZEBO_PLUGIN_PATH' in os.environ:
+        os.environ['GAZEBO_PLUGIN_PATH'] = os.environ['GAZEBO_PLUGIN_PATH'] + \
+            ':' + install_dir + '/lib'
+    else:
+        os.environ['GAZEBO_PLUGIN_PATH'] = install_dir + '/lib'
+
+    print("GAZEBO MODELS PATH=="+str(os.environ["GAZEBO_MODEL_PATH"]))
+    print("GAZEBO PLUGINS PATH=="+str(os.environ["GAZEBO_PLUGIN_PATH"]))
+
+    use_sim_time = LaunchConfiguration('use_sim_time', default='true')
+
+    # 3. THE FLEET
     robots = [
         {'name': 'rick', 'color': 'Red', 'x': '0.0', 'y': '0.0', 'z': '0.2', 'delay': 0.0},
-        {'name': 'morty', 'color': 'Blue', 'x': '1.0', 'y': '1.0', 'z': '0.2', 'delay': 10.0} 
+        {'name': 'morty', 'color': 'Blue', 'x': '1.0', 'y': '1.0', 'z': '0.2', 'delay': 7.0} 
     ]
 
     # Initialize list of nodes
     nodes_to_start = []
    
-    # 3. STATIC NODES (Gazebo & RViz)
+    # 4. STATIC NODES (Gazebo & RViz)
+    gazebo_launch_args = {
+        'verbose': 'false',
+        'pause': 'false',
+    }
+    
     gazebo = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(
             os.path.join(gazebo_ros_pkg, 'launch', 'gazebo.launch.py')
-        )
+        ),
+        launch_arguments=gazebo_launch_args.items()
     )
     nodes_to_start.append(gazebo)
 
@@ -46,11 +76,11 @@ def generate_launch_description():
         name='rviz2',
         arguments=['-d', rviz_path],
         output='screen',
-        parameters=[{'use_sim_time': True}]
+        parameters=[{'use_sim_time': use_sim_time}] 
     )
     nodes_to_start.append(rviz_node)
 
-    # 4. ROBOT LOOP
+    # 5. ROBOT LOOP
     for robot in robots:
         
         # A. Process Xacro
@@ -66,7 +96,7 @@ def generate_launch_description():
             output='screen',
             parameters=[{
                 'robot_description': robot_desc_xml,
-                'use_sim_time': True
+                'use_sim_time': use_sim_time
             }]
         )
 
@@ -99,7 +129,7 @@ def generate_launch_description():
                 '--yaw', '0.0', '--pitch', '0.0', '--roll', '0.0',
                 '--frame-id', 'world', '--child-frame-id', f"{robot['name']}/odom"
             ],
-            parameters=[{'use_sim_time': True}],
+            parameters=[{'use_sim_time': use_sim_time}],
             output='screen'
         )
 
